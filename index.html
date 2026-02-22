@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>함께성장GET 연구회</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FDF8F0;
+      --warm-white: #FFFCF5;
+      --orange: #F4834F;
+      --orange-light: #FDDCC8;
+      --orange-deep: #E05F2C;
+      --green: #5BA08A;
+      --green-light: #C8E6DC;
+      --green-deep: #3D7A65;
+      --yellow: #F9C846;
+      --yellow-light: #FEF0BF;
+      --brown: #5C3D2E;
+      --text-dark: #2C1A0E;
+      --text-mid: #6B4C38;
+      --text-light: #A07860;
+      --shadow: 0 8px 32px rgba(92, 61, 46, 0.10);
+      --shadow-lg: 0 16px 48px rgba(92, 61, 46, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      letter-spacing: -0.01em;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(253, 248, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--orange-light);
+      padding: 0 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--orange-deep);
+      letter-spacing: -0.03em;
+    }
+    .nav-logo span { color: var(--green-deep); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      letter-spacing: -0.01em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: white !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: background 0.2s, transform 0.1s !important;
+    }
+    .nav-cta:hover { background: var(--orange-deep) !important; transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-left: 8%;
+      padding-right: 6%;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 60vw;
+      height: 90vh;
+      background: radial-gradient(ellipse at 60% 40%, var(--orange-light) 0%, var(--yellow-light) 45%, transparent 75%);
+      border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+      z-index: 0;
+      animation: morphBlob 10s ease-in-out infinite;
+    }
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%; }
+      33% { border-radius: 60% 40% 50% 50% / 40% 60% 50% 50%; }
+      66% { border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%; }
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+      animation: fadeSlideUp 0.7s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', 'Noto Sans KR', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+      animation: fadeSlideUp 0.7s 0.1s ease both;
+    }
+    .hero-title em { font-style: normal; color: var(--orange); }
+    .hero-title .highlight {
+      position: relative; display: inline-block;
+    }
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute; bottom: 4px; left: 0; right: 0;
+      height: 10px;
+      background: var(--yellow);
+      opacity: 0.45;
+      z-index: -1;
+      border-radius: 3px;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      margin-bottom: 2.2rem;
+      animation: fadeSlideUp 0.7s 0.2s ease both;
+    }
+    .hero-buttons { display: flex; gap: 1rem; animation: fadeSlideUp 0.7s 0.3s ease both; }
+    .btn-primary {
+      background: var(--orange);
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(244, 131, 79, 0.35);
+    }
+    .btn-primary:hover { background: var(--orange-deep); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(244, 131, 79, 0.45); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-mid);
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 2px solid var(--orange-light);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 1rem;
+      animation: fadeSlideUp 0.8s 0.25s ease both;
+    }
+    .hero-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(244, 131, 79, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--orange);
+      border-radius: 0 2px 2px 0;
+    }
+    .hero-card.green::before { background: var(--green); }
+    .hero-card.yellow::before { background: var(--yellow); }
+    .card-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.4rem;
+    }
+    .card-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .card-sub {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 0.2rem;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 7rem 8%; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', 'Noto Sans KR', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      max-width: 600px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: white;
+      border-radius: 40px;
+      margin: 0 4%;
+      padding: 6rem 8%;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .stat-card {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 1.6rem;
+      border: 1.5px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .stat-card:hover { border-color: var(--orange-light); transform: translateY(-3px); }
+    .stat-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .stat-num {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: -0.04em;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+    .values-list { list-style: none; margin-top: 1.8rem; }
+    .values-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--orange-light);
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+    .values-list li:last-child { border-bottom: none; }
+    .val-icon {
+      width: 30px; height: 30px;
+      background: var(--orange-light);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .val-icon.green { background: var(--green-light); }
+    .val-icon.yellow { background: var(--yellow-light); }
+
+    /* ─── SEL SECTION ─── */
+    #sel {
+      padding: 7rem 8%;
+    }
+    .sel-header {
+      max-width: 700px;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+    .sel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .sel-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .sel-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .sel-card-num {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      opacity: 0.07;
+      position: absolute;
+      top: 0.5rem; right: 1rem;
+      color: var(--orange-deep);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    .sel-card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      background: var(--orange-light);
+    }
+    .sel-card:nth-child(2) .sel-card-icon { background: var(--green-light); }
+    .sel-card:nth-child(3) .sel-card-icon { background: var(--yellow-light); }
+    .sel-card:nth-child(4) .sel-card-icon { background: var(--green-light); }
+    .sel-card:nth-child(5) .sel-card-icon { background: var(--yellow-light); }
+    .sel-card-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+    .sel-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+    .sel-highlight {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      color: white;
+      border-radius: 24px;
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .sel-highlight-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .sel-highlight-text p { opacity: 0.88; font-size: 0.95rem; line-height: 1.7; }
+    .sel-highlight-badge {
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 1.2rem 1.8rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .sel-highlight-badge .big { font-size: 1.8rem; font-weight: 900; display: block; }
+    .sel-highlight-badge .small { font-size: 0.78rem; opacity: 0.85; }
+
+    /* ─── ACTIVITIES ─── */
+    #activities {
+      background: var(--cream);
+      padding: 7rem 8%;
+    }
+    .activities-inner {
+      background: white;
+      border-radius: 40px;
+      padding: 4rem;
+    }
+    .timeline {
+      margin-top: 3rem;
+      position: relative;
+      padding-left: 2.5rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; top: 0; bottom: 0; left: 0.85rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--orange-light), var(--green-light));
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2.5rem 2rem;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -1.6rem;
+      top: 0.3rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--orange-light);
+    }
+    .timeline-item:nth-child(even) .timeline-dot { background: var(--green); box-shadow: 0 0 0 3px var(--green-light); }
+    .timeline-date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 0.35rem;
+    }
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+    .tag-pill {
+      display: inline-block;
+      background: var(--orange-light);
+      color: var(--orange-deep);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 50px;
+      margin-top: 0.5rem;
+    }
+    .tag-pill.green { background: var(--green-light); color: var(--green-deep); }
+
+    /* ─── RESOURCES ─── */
+    #resources {
+      padding: 7rem 8%;
+    }
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .resource-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1.5px solid var(--orange-light);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .resource-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .resource-type {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--yellow-light);
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .resource-card.green-t .resource-type { background: var(--green-light); color: var(--green-deep); }
+    .resource-card.orange-t .resource-type { background: var(--orange-light); color: var(--orange-deep); }
+    .resource-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+    .resource-desc {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .resource-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .resource-link::after { content: '→'; transition: transform 0.2s; }
+    .resource-card:hover .resource-link::after { transform: translateX(4px); }
+
+    /* ─── RECRUIT ─── */
+    #recruit {
+      padding: 0 8% 7rem;
+    }
+    .recruit-inner {
+      background: linear-gradient(135deg, #FFF8F0 0%, #F0F9F5 100%);
+      border-radius: 40px;
+      padding: 5rem;
+      border: 2px solid var(--orange-light);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .recruit-inner::after {
+      content: 'GET';
+      position: absolute;
+      bottom: -2rem; right: 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12rem;
+      font-weight: 700;
+      color: var(--orange-light);
+      opacity: 0.4;
+      line-height: 1;
+      pointer-events: none;
+      letter-spacing: -0.05em;
+    }
+    .recruit-inner .section-title { max-width: 600px; margin: 0.5rem auto 1rem; }
+    .recruit-inner .section-desc { margin: 0 auto 2.5rem; text-align: center; }
+    .recruit-checklist {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .check-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: white;
+      padding: 0.65rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      border: 1.5px solid var(--orange-light);
+      box-shadow: 0 2px 8px rgba(244, 131, 79, 0.08);
+    }
+    .check-item::before { content: '✓'; color: var(--green); font-weight: 900; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.55);
+      padding: 3rem 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+      font-size: 1.1rem;
+      color: white;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .footer-logo span { color: var(--orange-light); }
+    footer p { font-size: 0.82rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--orange-light); }
+
+    /* ─── SCROLL ANIMATION ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 7rem 6% 4rem; }
+      .hero::before { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .sel-grid { grid-template-columns: 1fr; }
+      .sel-highlight { flex-direction: column; gap: 1.5rem; }
+      .resources-grid { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+      .recruit-inner { padding: 3rem 2rem; }
+      #about, .activities-inner { padding: 2.5rem; }
+      .recruit-inner::after { font-size: 6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">
+      <img src="../uploads/전국단위로고.png" alt="함께성장GET 연구회 로고" style="height:42px; width:auto; display:block;">
+    </div>
+  <ul class="nav-links">
+    <li><a href="#about">소개</a></li>
+    <li><a href="#sel">연구주제</a></li>
+    <li><a href="#activities">활동</a></li>
+    <li><a href="#resources">자료실</a></li>
+    <li><a href="#recruit" class="nav-cta">회원 모집</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌱 2024년 창설 · 디지털 교육 연구</div>
+    <h1 class="hero-title">
+      디지털로 <em>함께</em><br>
+      <span class="highlight">성장</span>하는 교육
+    </h1>
+    <p class="hero-desc">
+      함께성장GET 연구회는 디지털 기반 교수학습을 연구하는<br>
+      교육 전문가들의 모임입니다. 사회정서학습(SEL)을 중심으로<br>
+      미래 교육의 방향을 함께 탐구합니다.
+    </p>
+    <div class="hero-buttons">
+      <a href="#about" class="btn-primary">연구회 알아보기</a>
+      <a href="#recruit" class="btn-secondary">회원 모집 보기</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div style="text-align:center; margin-bottom:0.5rem;">
+      <img src="../uploads/전국단위로고.png" alt="함께성장GET 연구회" style="max-width:280px; width:100%; height:auto; drop-shadow(0 8px 24px rgba(91,174,200,0.25));">
+    </div>
+    <div class="hero-card">
+      <div class="card-label">설립 연도</div>
+      <div class="card-value">2024년</div>
+      <div class="card-sub">디지털 교육 연구 시작</div>
+    </div>
+    <div class="hero-card green">
+      <div class="card-label">중점 연구 분야</div>
+      <div class="card-value">사회정서학습 (SEL)</div>
+      <div class="card-sub">2024 – 2025 집중 연구</div>
+    </div>
+    <div class="hero-card yellow">
+      <div class="card-label">연구 방향</div>
+      <div class="card-value">디지털 기반 교수학습</div>
+      <div class="card-sub">현장 적용 중심 연구</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<div id="about">
+<section style="padding:0; background: transparent;">
+  <div style="background:white; border-radius:40px; margin:0 4%; padding:5rem 8%;">
+    <div class="fade-up">
+      <span class="section-tag">About Us</span>
+      <h2 class="section-title">우리는 누구인가요?</h2>
+      <p class="section-desc">
+        함께성장GET 연구회는 교사, 교육 연구자, 에듀테크 전문가들이 모여
+        디지털 환경에서의 효과적인 교수학습 방법을 탐구하는 연구 공동체입니다.
+      </p>
+    </div>
+    <div class="about-grid fade-up">
+      <div>
+        <ul class="values-list">
+          <li>
+            <div class="val-icon">🤝</div>
+            <div>
+              <strong style="color:var(--text-dark);">함께하는 성장</strong><br>
+              혼자가 아닌 연구자들과 함께 배우고 성장하는 것을 추구합니다.
+            </div>
+          </li>
+          <li>
+            <div class="val-icon green">💻</div>
+            <div>
+              <strong style="color:var(--text-dark);">디지털 교육 혁신</strong><br>
+              디지털 도구와 기술을 활용한 교수학습 방법을 연구합니다.
+            </div>
+          </li>
+          <li>
+            <div class="val-icon yellow">❤️</div>
+            <div>
+              <strong style="color:var(--text-dark);">사회정서적 역량 강화</strong><br>
+              학생들의 사회정서 발달을 지원하는 교육 방법론을 개발합니다.
+            </div>
+          </li>
+          <li>
+            <div class="val-icon">📚</div>
+            <div>
+              <strong style="color:var(--text-dark);">현장 중심 연구</strong><br>
+              교육 현장에 실질적으로 적용 가능한 연구 결과물을 만들어냅니다.
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-num">2024</div>
+          <div class="stat-label">창설 연도</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔬</div>
+          <div class="stat-num">SEL</div>
+          <div class="stat-label">중점 연구 주제</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💡</div>
+          <div class="stat-num">2년차</div>
+          <div class="stat-label">연구 활동 중</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌐</div>
+          <div class="stat-num">GET</div>
+          <div class="stat-label">Growing Together</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ─── SEL ─── -->
+<section id="sel">
+  <div class="sel-header fade-up">
+    <span class="section-tag">Research Focus</span>
+    <h2 class="section-title">사회정서학습 (SEL) 연구</h2>
+    <p class="section-desc" style="margin: 0 auto;">
+      사회정서학습은 학생들이 자신의 감정을 이해하고, 긍정적인 관계를 형성하며,
+      책임 있는 결정을 내리는 능력을 키우는 교육 접근법입니다.
+      함께성장GET은 이를 디지털 환경과 접목하여 연구합니다.
+    </p>
+  </div>
+  <div class="sel-grid">
+    <div class="sel-card fade-up">
+      <div class="sel-card-num">01</div>
+      <div class="sel-card-icon">🧠</div>
+      <div class="sel-card-title">자기인식 (Self-Awareness)</div>
+      <div class="sel-card-desc">자신의 감정, 가치관, 강점과 약점을 정확히 이해하는 능력. 디지털 도구를 통한 자기성찰 방법을 탐구합니다.</div>
+    </div>
+    <div class="sel-card fade-up">
+      <div class="sel-card-num">02</div>
+      <div class="sel-card-icon">⚖️</div>
+      <div class="sel-card-title">자기관리 (Self-Management)</div>
+      <div class="sel-card-desc">감정과 행동을 건강하게 조절하는 능력. 온라인 학습 환경에서의 자기조절 전략을 연구합니다.</div>
+    </div>
+    <div class="sel-card fade-up">
+      <div class="sel-card-num">03</div>
+      <div class="sel-card-icon">👁️</div>
+      <div class="sel-card-title">사회적 인식 (Social Awareness)</div>
+      <div class="sel-card-desc">다양한 배경을 가진 사람들을 이해하고 공감하는 능력. 디지털 다양성 교육 방법론을 탐구합니다.</div>
+    </div>
+    <div class="sel-card fade-up">
+      <div class="sel-card-num">04</div>
+      <div class="sel-card-icon">🤝</div>
+      <div class="sel-card-title">관계 기술 (Relationship Skills)</div>
+      <div class="sel-card-desc">긍정적인 관계를 형성하고 유지하는 능력. 온라인 협업 도구를 활용한 관계 기술 함양을 연구합니다.</div>
+    </div>
+    <div class="sel-card fade-up">
+      <div class="sel-card-num">05</div>
+      <div class="sel-card-icon">🎯</div>
+      <div class="sel-card-title">책임감 있는 의사결정</div>
+      <div class="sel-card-desc">윤리적이고 건설적인 선택을 내리는 능력. 디지털 시민성과 연계한 교육 프로그램을 개발합니다.</div>
+    </div>
+    <div class="sel-highlight fade-up">
+      <div>
+        <div style="font-size:1.8rem; margin-bottom:0.8rem;">🌟</div>
+      </div>
+      <div class="sel-highlight-text">
+        <h3>디지털 SEL 통합 연구</h3>
+        <p>함께성장GET 연구회는 2024년부터 2025년까지 사회정서학습의 5가지 핵심 역량을 디지털 기반 교수학습 환경과 통합하는 방법론을 집중 연구하고 있습니다. 학생들이 온·오프라인 모두에서 건강한 사회정서 역량을 키울 수 있도록 실천적인 교육 모델을 개발합니다.</p>
+      </div>
+      <div class="sel-highlight-badge">
+        <span class="big">2년</span>
+        <span class="small">집중 연구<br>2024–2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ACTIVITIES ─── -->
+<section id="activities" style="background:var(--cream); padding:7rem 8%;">
+  <div class="activities-inner fade-up">
+    <span class="section-tag">Activities</span>
+    <h2 class="section-title">연구 활동 기록</h2>
+    <p class="section-desc">함께성장GET 연구회의 주요 활동과 연구 여정을 소개합니다.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024년 초</div>
+        <div class="timeline-title">함께성장GET 연구회 창설</div>
+        <div class="timeline-desc">디지털 기반 교수학습에 관심 있는 교육자들이 모여 연구회를 창설하였습니다. 연구 방향과 비전을 수립하였습니다.</div>
+        <span class="tag-pill">🚀 창설</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024년</div>
+        <div class="timeline-title">사회정서학습(SEL) 이론 연구</div>
+        <div class="timeline-desc">SEL의 5가지 핵심 역량(CASEL 프레임워크)을 중심으로 이론 연구를 시작하였습니다. 디지털 환경과의 접목 가능성을 탐색하였습니다.</div>
+        <span class="tag-pill green">📖 이론 연구</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024년 하반기</div>
+        <div class="timeline-title">디지털 SEL 수업 모델 개발</div>
+        <div class="timeline-desc">디지털 도구를 활용한 SEL 수업 모델을 개발하고, 교육 현장에서의 적용 가능성을 검토하였습니다.</div>
+        <span class="tag-pill">🛠️ 모델 개발</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025년</div>
+        <div class="timeline-title">현장 적용 및 연구 결과 공유</div>
+        <div class="timeline-desc">개발한 수업 모델을 교육 현장에 적용하고 결과를 분석합니다. 연구 결과물을 정리하여 동료 교육자들과 공유합니다.</div>
+        <span class="tag-pill green">📊 결과 공유</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESOURCES ─── -->
+<section id="resources" style="padding:7rem 8%;">
+  <div class="fade-up">
+    <span class="section-tag">Resources</span>
+    <h2 class="section-title">연구 자료 & 결과물</h2>
+    <p class="section-desc">함께성장GET 연구회의 연구 자료와 결과물을 공유합니다.</p>
+  </div>
+  <div class="resources-grid fade-up">
+    <div class="resource-card">
+      <div class="resource-type">📄 연구 보고서</div>
+      <div class="resource-title">디지털 기반 SEL 통합 교수학습 모델 연구</div>
+      <div class="resource-desc">사회정서학습 5가지 역량과 디지털 교수학습을 통합한 수업 모델 개발 보고서입니다.</div>
+      <a href="#" class="resource-link">자료 보기</a>
+    </div>
+    <div class="resource-card green-t">
+      <div class="resource-type">🎓 수업 지도안</div>
+      <div class="resource-title">SEL 기반 디지털 협업 수업 지도안</div>
+      <div class="resource-desc">온라인 협업 도구를 활용한 관계 기술 함양 수업의 실제 지도안과 활동지를 제공합니다.</div>
+      <a href="#" class="resource-link">자료 보기</a>
+    </div>
+    <div class="resource-card orange-t">
+      <div class="resource-type">🎤 발표 자료</div>
+      <div class="resource-title">2024 디지털 교육 세미나 발표자료</div>
+      <div class="resource-desc">연구회가 참여한 교육 세미나에서 발표한 디지털 SEL 연구 관련 프레젠테이션 자료입니다.</div>
+      <a href="#" class="resource-link">자료 보기</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-type">📊 설문 분석</div>
+      <div class="resource-title">교사 대상 디지털 교수학습 인식 조사</div>
+      <div class="resource-desc">현직 교사들을 대상으로 디지털 교수학습과 SEL에 대한 인식을 조사한 분석 보고서입니다.</div>
+      <a href="#" class="resource-link">자료 보기</a>
+    </div>
+    <div class="resource-card green-t">
+      <div class="resource-type">🔖 참고 문헌</div>
+      <div class="resource-title">SEL & 디지털 교육 주요 참고자료 목록</div>
+      <div class="resource-desc">연구회에서 검토한 사회정서학습 및 디지털 교육 관련 국내외 주요 논문과 도서 목록입니다.</div>
+      <a href="#" class="resource-link">목록 보기</a>
+    </div>
+    <div class="resource-card orange-t">
+      <div class="resource-type">🗓️ 활동 기록</div>
+      <div class="resource-title">연구회 월별 활동 뉴스레터</div>
+      <div class="resource-desc">매월 연구회 활동 내용, 인사이트, 추천 자료를 정리한 뉴스레터 아카이브입니다.</div>
+      <a href="#" class="resource-link">아카이브 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RECRUIT ─── -->
+<section id="recruit" style="padding:0 8% 7rem;">
+  <div class="recruit-inner fade-up">
+    <span class="section-tag">Join Us</span>
+    <h2 class="section-title">함께 성장할 연구자를 찾습니다</h2>
+    <p class="section-desc">
+      디지털 교육과 사회정서학습에 관심 있는 교사, 연구자, 교육 전문가라면 누구나 환영합니다.
+      함께성장GET 연구회에서 미래 교육의 방향을 함께 탐구해요.
+    </p>
+    <div class="recruit-checklist">
+      <div class="check-item">디지털 교육에 관심 있는 분</div>
+      <div class="check-item">SEL 연구에 함께하고 싶은 분</div>
+      <div class="check-item">현직 교사 또는 교육 연구자</div>
+      <div class="check-item">정기 모임 참여 가능한 분</div>
+    </div>
+    <a href="/cdn-cgi/l/email-protection#781b17160c191b0c381f1d0c550a1d0b1d190a1b1056130a" class="btn-primary" style="display:inline-block;">
+      📬 회원 가입 문의하기
+    </a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div>
+    <div class="footer-logo">
+      <img src="../uploads/전국단위로고.png" alt="함께성장GET 연구회" style="height:36px; width:auto; filter:brightness(0) invert(1); opacity:0.85;">
+    </div>
+    <p style="margin-top:0.4rem;">디지털 기반 교수학습 연구 · 2024년 창설</p>
+  </div>
+  <div class="footer-links">
+    <a href="#about">소개</a>
+    <a href="#sel">연구주제</a>
+    <a href="#activities">활동</a>
+    <a href="#resources">자료실</a>
+    <a href="#recruit">회원모집</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classLi
